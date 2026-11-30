@@ -19,14 +19,30 @@ type FAQ = {
 function extractFAQs(content: string): FAQ[] {
   const faqs: FAQ[] = [];
   
-  // Find the FAQ section (case-insensitive)
-  const faqSectionMatch = content.match(/##\s+Frequently Asked Questions([\s\S]*?)(?=##\s+|$)/i);
-  if (!faqSectionMatch) return faqs;
+  // Find the FAQ section by parsing line by line
+  const lines = content.split('\n');
+  let inFAQSection = false;
+  const faqLines: string[] = [];
   
-  const faqSection = faqSectionMatch[1];
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].match(/^##\s+Frequently Asked Questions/i)) {
+      inFAQSection = true;
+      continue;
+    }
+    if (inFAQSection && lines[i].match(/^##\s+/)) {
+      break;
+    }
+    if (inFAQSection) {
+      faqLines.push(lines[i]);
+    }
+  }
+  
+  if (faqLines.length === 0) return faqs;
+  
+  const faqSection = faqLines.join('\n');
   
   // Match H3 questions and their answers (content until next H3 or end)
-  const questionPattern = /###\s+(.+?)\n\n([\s\S]*?)(?=###\s+|$)/g;
+  const questionPattern = /###\s+(.+?)\n+([\s\S]*?)(?=\n###\s+|$)/g;
   let match;
   
   while ((match = questionPattern.exec(faqSection)) !== null) {
