@@ -11,6 +11,41 @@ import type { Metadata } from "next";
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
 
+type FAQ = {
+  question: string;
+  answer: string;
+};
+
+function extractFAQs(content: string): FAQ[] {
+  const faqs: FAQ[] = [];
+  
+  // Find the FAQ section (case-insensitive)
+  const faqSectionMatch = content.match(/##\s+Frequently Asked Questions([\s\S]*?)(?=##\s+|$)/i);
+  if (!faqSectionMatch) return faqs;
+  
+  const faqSection = faqSectionMatch[1];
+  
+  // Match H3 questions and their answers (content until next H3 or end)
+  const questionPattern = /###\s+(.+?)\n\n([\s\S]*?)(?=###\s+|$)/g;
+  let match;
+  
+  while ((match = questionPattern.exec(faqSection)) !== null) {
+    const question = match[1].trim();
+    const answer = match[2].trim()
+      .replace(/\n\n+/g, ' ') // Replace multiple newlines with space
+      .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1') // Remove markdown links but keep text
+      .replace(/\*\*([^\*]+)\*\*/g, '$1') // Remove bold markers
+      .replace(/\*([^\*]+)\*/g, '$1') // Remove italic markers
+      .replace(/`([^`]+)`/g, '$1'); // Remove code markers
+    
+    if (question && answer) {
+      faqs.push({ question, answer });
+    }
+  }
+  
+  return faqs;
+}
+
 export async function generateStaticParams() {
   const slugs = await getBlogSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -131,9 +166,29 @@ export default async function BlogPostPage({
     ]
   };
 
+  // Extract FAQs from content and generate FAQPage schema if present
+  const faqs = extractFAQs(post.content);
+  const structuredDataArray: any[] = [articleData, breadcrumbData];
+  
+  if (faqs.length > 0) {
+    const faqPageData = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer
+        }
+      }))
+    };
+    structuredDataArray.push(faqPageData);
+  }
+
   return (
     <>
-      <StructuredData data={[articleData, breadcrumbData]} />
+      <StructuredData data={structuredDataArray} />
       <article className="space-y-8">
         <div className="space-y-4">
           <div className="flex items-center gap-2 text-sm">
