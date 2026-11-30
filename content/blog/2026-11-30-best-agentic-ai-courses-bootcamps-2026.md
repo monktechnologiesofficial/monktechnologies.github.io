@@ -49,7 +49,7 @@ Live cohort **ai agent bootcamps** offer structured learning with instructor fee
 
 [LearnWithParam's Agentic AI Buildcamp](https://www.learnwithparam.com/cohort) is a four-week programme on Maven for $1,350 (November 16–December 11, 2026 cohort). You ship two production systems measured by outcomes, plus your own AI employee. Week one covers regulated workflows with evaluation gates; week two builds an agent with tools, memory, and permissions; week three creates a team of agents that survives crashes; week four adds guardrails, evals, cost tracking, and a second tenant. All reference systems come with source code.
 
-[Monk Technologies' AI Agent Engineering course](/courses/ai-agent-engineering) is a six-week weekend programme where you build two production-grade agents: a research and workflow automation agent using LangChain and LangGraph, and a customer support agent using Google ADK. Both projects include planning, memory, tools, observability with Langfuse, evaluations, and deployment to live URLs you can share in job applications. The programme runs Saturdays and Sundays with 2.5 hours per session, designed for engineers with Python experience who are ready to move beyond demos. For pricing, [contact us](/contact).
+[Monk Technologies' AI Agent Engineering course](/courses/ai-agent-engineering) is a six-week weekend programme where you build two production-grade agents: a research and workflow automation agent using LangChain and LangGraph, and a customer support agent using Google ADK. Both projects include planning, memory, tools, observability with Langfuse, evaluations, and deployment to live URLs you can share in job applications. The programme runs on weekends with 2.5 hours per session, designed for engineers with Python experience who are ready to move beyond demos. [Contact us for pricing](/contact).
 
 Shorter options include [Codecademy's one-day workshop](https://www.codecademy.com/workshops/build-your-first-ai-agent-Sohbet-Dovranov-Workshop/overview) with Sohbet Dovranov (Senior Data Scientist at Microsoft) for $160. You build a deployable three-agent Startup Idea Validator using a modern agent framework and Streamlit, learning multi-agent collaboration and workflow management in a single intensive session.
 
@@ -67,7 +67,7 @@ Multi-month career programmes with job placement support exist, though specific 
 Start with the free [Hugging Face Agents Course](https://huggingface.co/learn/agents-course). Complete Unit 1 to earn the fundamentals certificate and see if you want to continue. Supplement with [DeepLearning.AI's Agentic AI pattern videos](https://www.deeplearning.ai/courses/agentic-ai) to understand design principles.
 
 **Goal: Build production agents for a current job or freelance projects**  
-Choose a live cohort bootcamp in the $750-$2,500 range. [Hyperskill](https://bootcamps.hyperskill.org/agentic-ai-course) and [SwirlAI](https://maven.com/swirl-ai/end-to-end-ai-engineering) emphasize end-to-end engineering including deployment, monitoring, and cost control. [Monk Technologies' AI Agent Engineering course](/courses/ai-agent-engineering) focuses on two portfolio-ready projects with live deployment URLs. The structured feedback and project deadlines are worth the investment when you need working systems, not just tutorials.
+Live cohort bootcamps deliver structured training with instructor feedback and portfolio projects. [Hyperskill](https://bootcamps.hyperskill.org/agentic-ai-course) and [SwirlAI](https://maven.com/swirl-ai/end-to-end-ai-engineering) emphasize end-to-end engineering including deployment, monitoring, and cost control. [Monk Technologies' AI Agent Engineering course](/courses/ai-agent-engineering) focuses on two portfolio-ready projects with live deployment URLs—[contact us for pricing](/contact). The structured feedback and project deadlines are worth the investment when you need working systems, not just tutorials.
 
 **Goal: Master LangGraph specifically**  
 Combine [LangChain Academy's free Introduction to LangGraph](https://academy.langchain.com/courses/intro-to-langgraph) with [DeepLearning.AI's AI Agents in LangGraph short course](https://www.deeplearning.ai/courses/ai-agents-in-langgraph) (1 hour 47 minutes). Both are created by LangChain and teach graphs, state management, persistence, human-in-the-loop, and agentic search. This combination gives you official training without committing to a full bootcamp.
@@ -76,7 +76,7 @@ Combine [LangChain Academy's free Introduction to LangGraph](https://academy.lan
 [LearnWithParam's buildcamp](https://www.learnwithparam.com/cohort) explicitly teaches agent topologies, durable work that survives crashes, and multi-agent workflows with governance and permissions in four intensive weeks. For free exploration, [DeepLearning.AI's Multi AI Agent Systems with crewAI](https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/) covers roles, tasks, and coordination patterns.
 
 **Goal: Transition into AI engineering as a new career**  
-If you have months of full-time availability and financial resources for a $10,000+ programme, career programmes with placement support may fit. If you're employed and transitioning while working, live cohort bootcamps deliver production skills in 6-12 weeks on a weekend or evening schedule, letting you build portfolio projects without quitting your job. Many learners complete a bootcamp like [Monk Technologies' six-week programme](/courses/ai-agent-engineering), deploy their projects, and use those live URLs in applications—achieving similar outcomes without the full-time commitment or $10,000+ tuition.
+If you have months of full-time availability and financial resources for a $10,000+ programme, career programmes with placement support may fit. If you're employed and transitioning while working, live cohort bootcamps deliver production skills in 6-12 weeks on a weekend or evening schedule, letting you build portfolio projects without quitting your job.
 
 ## What You Actually Need to Learn (And What You Don't)
 
@@ -106,9 +106,9 @@ Based on November 2026 research, here's the pricing landscape for **ai bootcamp 
 
 **Intensive career programmes**: $10,000+ for full-time multi-month programmes with job placement support
 
-The $750-$2,500 range delivers the best ROI for most learners: structured training, live feedback, portfolio projects, and deployment experience without requiring months away from work or a five-figure investment. This is where programmes like Monk Technologies' AI Agent Engineering course sit—weekend live cohorts that fit working professionals' schedules.
+The $750-$2,500 range delivers the best ROI for most learners: structured training, live feedback, portfolio projects, and deployment experience without requiring months away from work or a five-figure investment.
 
-Payment plans are common. [Hyperskill offers 3-payment plans](https://bootcamps.hyperskill.org/ai-engineer-bootcamp-cost) and Klarna installments for US residents. Many platforms provide week-one full refund windows, letting you join the first sessions and confirm the fit before committing fully.
+[Hyperskill offers 3-payment plans](https://bootcamps.hyperskill.org/ai-engineer-bootcamp-cost) and Klarna installments for US residents, plus a week-one full refund window to confirm the fit before committing fully.
 
 ## Live Cohorts vs Self-Paced: When Does the Extra Cost Pay Off?
 
@@ -132,7 +132,7 @@ The decision isn't about capability—it's about context. If you have mentors, d
 Take the free [Hugging Face Agents Course](https://huggingface.co/learn/agents-course) and earn the fundamentals certificate (Unit 1). Read [Anthropic's Building Effective Agents guide](https://www.anthropic.com/research/building-effective-agents). Spend a weekend building one agent with LangChain from their quickstart docs. This confirms whether you want to invest further.
 
 **Choose a live cohort bootcamp if**:  
-You've completed free materials and want production skills, need portfolio projects with instructor review, have 4-12 weeks on a fixed schedule (weekends or evenings), and have $750-$2,500 to invest. Options include [Monk Technologies](/courses/ai-agent-engineering), [Hyperskill](https://bootcamps.hyperskill.org/agentic-ai-course), [SwirlAI](https://maven.com/swirl-ai/end-to-end-ai-engineering), or [LearnWithParam](https://www.learnwithparam.com/cohort).
+You've completed free materials and want production skills, need portfolio projects with instructor review, and have 4-12 weeks on a fixed schedule (weekends or evenings). Options in the $750-$2,500 range include [Hyperskill](https://bootcamps.hyperskill.org/agentic-ai-course), [SwirlAI](https://maven.com/swirl-ai/end-to-end-ai-engineering), and [LearnWithParam](https://www.learnwithparam.com/cohort). [Monk Technologies](/courses/ai-agent-engineering) also offers a weekend bootcamp—[contact us for pricing](/contact).
 
 **Consider a career programme if**:  
 You're making a full career change, have months of full-time availability, need extensive job placement coaching, and have the financial resources for $10,000+ tuition or can secure financing. Verify the placement outcomes for your location and background before enrolling.
@@ -160,7 +160,7 @@ An AI course is typically shorter and focused on specific concepts or frameworks
 
 ### How much does an AI agent bootcamp cost in the US?
 
-As of November 2026, live cohort AI agent bootcamps in the United States range from $750 to $2,500 for 4-12 week programmes. Examples include Hyperskill's 10-week bootcamp at $2,499 (with discounts), SwirlAI's 8-week programme at $2,200, Priyanka Vergadia's 5-week cohort at $1,999, and LearnWithParam's 4-week buildcamp at $1,350. Shorter workshops cost $160-$400. Intensive career programmes with job placement support can exceed $10,000. Most bootcamps offer payment plans and week-one refund policies. For Monk Technologies' six-week AI Agent Engineering course, [contact us for pricing](/contact).
+As of November 2026, live cohort AI agent bootcamps in the United States range from $750 to $2,500 for 4-12 week programmes. Examples include Hyperskill's 10-week bootcamp at $2,499 (with discounts), SwirlAI's 8-week programme at $2,200, Priyanka Vergadia's 5-week cohort at $1,999, and LearnWithParam's 4-week buildcamp at $1,350. Shorter workshops cost $160-$400. Intensive career programmes with job placement support can exceed $10,000. For Monk Technologies' six-week AI Agent Engineering course, [contact us for pricing](/contact).
 
 ### Do I need prior ML experience for agentic AI training?
 
@@ -184,12 +184,12 @@ LangChain and LangGraph are the dominant frameworks in 2026 and appear in most j
 
 ### How long does it take to complete an AI agent bootcamp?
 
-Most live cohort AI agent bootcamps run 4-12 weeks. Common durations include four weeks (20-30 hours total, as with LearnWithParam's buildcamp), six weeks (30-40 hours, like Monk Technologies' weekend programme), eight weeks (40-60 hours, such as SwirlAI's bootcamp), and 10 weeks (60-80 hours, like Hyperskill's programme). Weekly time commitments range from 6-12 hours, typically split across weekend sessions or several evening sessions. Career programmes run 12-24 weeks full-time. Self-paced courses have no fixed duration—the Hugging Face Agents Course estimates one week per chapter at 3-4 hours per week, so completing it fully takes 6-8 weeks at that pace if you're disciplined.
+Most live cohort AI agent bootcamps run 4-12 weeks. Common durations include four weeks (20-30 hours total, as with LearnWithParam's buildcamp), six weeks (around 30 hours for weekend programmes), eight weeks (40-60 hours, such as SwirlAI's bootcamp), and 10 weeks (60-80 hours, like Hyperskill's programme). Weekly time commitments range from 6-12 hours, typically split across weekend sessions or several evening sessions. Career programmes run 12-24 weeks full-time. Self-paced courses have no fixed duration—the Hugging Face Agents Course estimates one week per chapter at 3-4 hours per week, so completing it fully takes 6-8 weeks at that pace if you're disciplined.
 
 ## Take the Next Step in Agentic AI
 
 The **best agentic AI course** for you depends on where you're starting, what you need to build, and how you learn best. Free self-paced materials like [Hugging Face Agents Course](https://huggingface.co/learn/agents-course) and [LangChain Academy](https://academy.langchain.com/) are excellent starting points. When you're ready for production skills with live feedback and portfolio projects, live cohort bootcamps in the $750-$2,500 range deliver structured training without the $10,000+ cost of career programmes.
 
-At Monk Technologies, our [AI Agent Engineering course](/courses/ai-agent-engineering) is a six-week weekend bootcamp where you build two production-grade agents with LangChain, LangGraph, and Google ADK, complete with observability, evaluations, and live deployments. We also offer [Generative AI & Prompt Engineering](/courses/generative-ai-prompt-engineering) for foundational GenAI skills and a comprehensive [MLOps & GenAI Program](/courses/mlops-genai) combining both tracks. All programmes run on weekend schedules (Saturdays and Sundays, 7:00-9:00 AM EST) designed for working professionals across the United States and Canada.
+At Monk Technologies, our [AI Agent Engineering course](/courses/ai-agent-engineering) is a six-week weekend bootcamp where you build two production-grade agents with LangChain, LangGraph, and Google ADK, complete with observability, evaluations, and live deployments. We also offer [Generative AI & Prompt Engineering](/courses/generative-ai-prompt-engineering) for foundational GenAI skills and a comprehensive [MLOps & GenAI Program](/courses/mlops-genai) (weekend sessions, Saturdays and Sundays 7:00-9:00 AM EST) combining both tracks—all designed for working professionals across the United States and Canada.
 
 Explore more AI and MLOps training insights on our [blog](/blog), or reach out via our [contact page](/contact) if you have questions about which programme fits your goals.
