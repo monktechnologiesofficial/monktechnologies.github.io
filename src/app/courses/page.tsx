@@ -4,23 +4,26 @@ import { Button } from "@/components/ui/button";
 import { StructuredData } from "@/components/structured-data";
 import { getAllCourses } from "@/content/courses";
 import type { Metadata } from "next";
+import {
+  COURSES_HUB_DESCRIPTION,
+  getSiteUrl,
+  pageSocial
+} from "@/lib/seo";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
+const siteUrl = getSiteUrl();
+const coursesTitle = "AI and MLOps Courses";
 
 export const metadata: Metadata = {
-  title: "AI & MLOps Courses",
-  description:
-    "Browse our online AI training courses: MLOps Fundamentals, GenAI & Prompt Engineering, AI Agent Engineering, and Python. Hands-on bootcamps for students across the USA and Canada.",
+  title: coursesTitle,
+  description: COURSES_HUB_DESCRIPTION,
   alternates: {
     canonical: `${siteUrl}/courses`
   },
-  openGraph: {
-    title: "AI & MLOps Courses — Monk Technologies",
-    description:
-      "Browse our online AI training courses: MLOps Fundamentals, GenAI & Prompt Engineering, AI Agent Engineering, and Python. Hands-on bootcamps for students across the USA and Canada.",
-    url: `${siteUrl}/courses`
-  }
+  ...pageSocial(
+    `${coursesTitle} — Monk Technologies`,
+    COURSES_HUB_DESCRIPTION,
+    `${siteUrl}/courses`
+  )
 };
 
 export default async function CoursesPage() {
@@ -60,6 +63,26 @@ export default async function CoursesPage() {
           Cohort-based, project-driven programs in MLOps and GenAI—built for
           people who want career-ready skill, not theater.
         </p>
+      </div>
+
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-glow">
+        <p className="text-xs font-semibold uppercase tracking-wide text-electric">
+          Weekend cohort
+        </p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+          Weekend AI bootcamp online
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-mutedForeground">
+          Live Saturday and Sunday classes, 7:00–9:00 AM EST, for working
+          professionals in the US and Canada. Two tracks: a 6-week AI Agent
+          Engineering cohort and a 2-month MLOps & GenAI program. Contact for
+          pricing.
+        </p>
+        <div className="mt-4">
+          <Button asChild href="/weekend-ai-bootcamp">
+            See the weekend AI bootcamp
+          </Button>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

@@ -20,6 +20,12 @@ export function SiteFooter() {
             <p className="text-xs font-semibold uppercase tracking-wide text-onDarkSoft">
               Learn
             </p>
+            <Link
+              className="block transition hover:text-onDark"
+              href="/weekend-ai-bootcamp"
+            >
+              Weekend AI Bootcamp
+            </Link>
             <Link className="block transition hover:text-onDark" href="/courses">
               Courses
             </Link>

@@ -1,16 +1,16 @@
 import type { MetadataRoute } from "next";
+import { getAllBlogPosts } from "@/content/blog";
 import { getCourseSlugs } from "@/content/courses";
-import { getBlogSlugs } from "@/content/blog";
+import { STATIC_LAST_MODIFIED, getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-  const base = siteUrl.replace(/\/$/, "");
+  const base = getSiteUrl();
 
   const staticRoutes = [
     "",
+    "/weekend-ai-bootcamp",
     "/courses",
     "/about",
     "/contact",
@@ -19,22 +19,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/blog"
   ].map((p) => ({
     url: `${base}${p}`,
-    lastModified: new Date()
+    lastModified: STATIC_LAST_MODIFIED
   }));
 
   const slugs = await getCourseSlugs();
   const courseRoutes = slugs.map((slug) => ({
     url: `${base}/courses/${slug}`,
-    lastModified: new Date()
+    lastModified: STATIC_LAST_MODIFIED
   }));
 
-  const blogSlugs = await getBlogSlugs();
-  const blogRoutes = blogSlugs.map((slug) => ({
-    url: `${base}/blog/${slug}`,
-    lastModified: new Date()
+  const posts = await getAllBlogPosts();
+  const blogRoutes = posts.map((post) => ({
+    url: `${base}/blog/${post.slug}`,
+    lastModified: /^\d{4}-\d{2}-\d{2}/.test(post.date)
+      ? post.date.slice(0, 10)
+      : STATIC_LAST_MODIFIED
   }));
 
   return [...staticRoutes, ...courseRoutes, ...blogRoutes];
 }
-
-

@@ -4,12 +4,12 @@ import { Badge } from "@/components/ui/badge";
 import { Prose } from "@/components/prose";
 import { StructuredData } from "@/components/structured-data";
 import { getBlogSlugs, getBlogPostBySlug } from "@/content/blog";
+import { OG_IMAGE, getSiteUrl, logoUrl } from "@/lib/seo";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
+const siteUrl = getSiteUrl();
 
 type FAQ = {
   question: string;
@@ -93,12 +93,14 @@ export async function generateMetadata({
       type: "article",
       publishedTime: post.date,
       authors: post.author ? [post.author] : undefined,
-      tags: post.tags
+      tags: post.tags,
+      images: [OG_IMAGE]
     },
     twitter: {
       card: "summary_large_image",
       title: post.title,
-      description: post.description
+      description: post.description,
+      images: [OG_IMAGE.url]
     }
   };
 }
@@ -147,7 +149,7 @@ export default async function BlogPostPage({
       url: siteUrl,
       logo: {
         "@type": "ImageObject",
-        url: `${siteUrl}/brand/logo.png`
+        url: logoUrl()
       }
     },
     mainEntityOfPage: {
