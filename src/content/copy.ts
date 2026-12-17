@@ -1,12 +1,12 @@
 export const homeCopy = {
-  eyebrow: "Online AI Training Institute",
-  headline: "Lead the AI revolution—not just join it.",
+  eyebrow: "Live weekend cohorts · US & Canada",
+  headline: "Live weekend AI bootcamp online for the US and Canada",
   subheadline:
-    "Hands-on AI training for learners ready to build, critique, and lead in tech.",
+    "Saturday and Sunday, 7:00–9:00 AM EST. A live online AI bootcamp for working professionals who are keeping their weekday job.",
   heroBody: [
-    "Monk Technologies is an online AI training institute where you don't just learn AI—you shape it.",
-    "Our project-driven curriculum in MLOps and GenAI gives you the skills to build real systems, automate real businesses, and solve real problems in our community.",
-    "This is not just a course. It's a space to thrive."
+    "Monk Technologies runs live weekend cohorts for the United States and Canada. You meet on Saturday and Sunday mornings, ship a project, and stay in your current role during the week.",
+    "Two tracks: a 6-week AI Agent Engineering cohort (LangGraph and Google ADK, two deployed portfolio URLs) and a 2-month MLOps & GenAI program. Contact for pricing, and contact us for upcoming dates.",
+    "The room is still a community. You build in public, get critique, and leave with work you can show."
   ],
   ctas: {
     community: "Join the Community →",

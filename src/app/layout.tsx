@@ -5,6 +5,12 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteNavbar } from "@/components/site-navbar";
 import { WhatsAppFloatingButton } from "@/components/whatsapp-floating-button";
 import { Analytics } from "@/components/analytics";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  getSiteUrl,
+  pageSocial
+} from "@/lib/seo";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,48 +31,30 @@ const mono = JetBrains_Mono({
   variable: "--font-mono"
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-
-const description =
-  "Online AI training institute offering hands-on MLOps, GenAI, and Python courses. Project-driven bootcamps with expert instructors. Learn AI/ML with real-world applications.";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Monk Technologies — Online AI Training Institute",
+    default: HOME_TITLE,
     template: "%s — Monk Technologies"
   },
-  description,
+  description: HOME_DESCRIPTION,
   keywords: [
+    "weekend AI bootcamp",
+    "weekend AI bootcamp online",
+    "live AI bootcamp for working professionals",
     "online AI training institute",
     "AI training courses USA",
-    "generative AI course online",
+    "AI training courses Canada",
     "MLOps course",
-    "prompt engineering course",
-    "AI bootcamp",
-    "GenAI training online",
-    "machine learning course online",
-    "AI training",
+    "AI agent engineering course",
     "Monk Technologies"
   ],
   alternates: {
     canonical: siteUrl
   },
-  openGraph: {
-    type: "website",
-    title: "Monk Technologies — Online AI Training Institute",
-    description,
-    url: siteUrl,
-    siteName: "Monk Technologies",
-    locale: "en_US"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Monk Technologies — Online AI Training Institute",
-    description,
-    site: "@MonkTechnologies"
-  }
+  ...pageSocial(HOME_TITLE, HOME_DESCRIPTION, siteUrl)
 };
 
 export default function RootLayout({

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { Hero } from "@/components/hero";
 import { Section } from "@/components/section";
 import { CourseGridPreview } from "@/components/course-grid-preview";
@@ -10,9 +12,23 @@ import { StructuredData } from "@/components/structured-data";
 import { homeCopy } from "@/content/copy";
 import { faqData } from "@/content/faq";
 import { photos } from "@/content/photos";
+import { popularGuides } from "@/content/guides";
+import {
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  getSiteUrl,
+  logoUrl,
+  pageSocial
+} from "@/lib/seo";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
+const siteUrl = getSiteUrl();
+
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: siteUrl },
+  ...pageSocial(HOME_TITLE, HOME_DESCRIPTION, siteUrl)
+};
 
 export default function HomePage() {
   const organizationData = {
@@ -22,7 +38,7 @@ export default function HomePage() {
     description:
       "Online AI training institute offering hands-on MLOps, GenAI, and Python courses. Project-driven bootcamps with expert instructors serving students across the USA and Canada.",
     url: siteUrl,
-    logo: `${siteUrl}/brand/logo.png`,
+    logo: logoUrl(),
     areaServed: [
       {
         "@type": "Country",
@@ -122,6 +138,30 @@ export default function HomePage() {
         description="Production habits, modern GenAI tooling, and the engineering depth to deploy with confidence."
       >
         <CourseGridPreview />
+      </Section>
+
+      <Section
+        eyebrow="Guides"
+        title="Popular guides"
+        description="Field notes for working professionals comparing weekend cohorts, course formats, and the skills behind the bootcamp."
+      >
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {popularGuides.map((guide) => (
+            <Link
+              key={guide.href}
+              href={guide.href}
+              className="flex flex-col rounded-2xl border border-border bg-card p-6 transition hover:border-[hsl(var(--primary))]"
+            >
+              <p className="font-semibold tracking-tight">{guide.title}</p>
+              <p className="mt-2 text-sm leading-relaxed text-mutedForeground">
+                {guide.description}
+              </p>
+              <span className="mt-4 text-sm font-semibold text-electric">
+                Read the guide
+              </span>
+            </Link>
+          ))}
+        </div>
       </Section>
 
       <Section

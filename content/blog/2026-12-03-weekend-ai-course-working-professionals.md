@@ -9,6 +9,8 @@ author: "Showmik Bose"
 
 If you work a Monday-to-Friday job in the United States or Canada, a **weekend AI course** is often the only live format that does not collide with stand-ups, on-call, or a commute. Saturday and Sunday sessions give you a fixed block, a cohort, and someone to review the work you ship.
 
+Monk’s own live programme is the [weekend AI bootcamp online for working professionals](/weekend-ai-bootcamp): Saturday and Sunday at 7:00–9:00 AM EST, with an AI Agent Engineering track and an MLOps & GenAI track. Tuition is not listed there — contact us for pricing, and contact us for upcoming dates.
+
 This guide is for US and Canada learners only (USD/CAD, Eastern time as published). It converts Monk Technologies' listed 7:00–9:00 AM EST weekend window into Central, Mountain, Pacific, and Atlantic time, notes Alberta and British Columbia's 2026 time standards, and separates one-weekend workshops from multi-week engineering cohorts. Related reading: [best agentic AI courses in 2026](/blog/2026-11-30-best-agentic-ai-courses-bootcamps-2026) and [AI bootcamp cost in the US](/blog/2026-12-01-ai-bootcamp-cost-us-2026). Monk tuition is not listed here — [contact us for pricing](/contact).
 
 ## What Makes a Weekend AI Course Work Around a Full-Time Job

@@ -4,6 +4,7 @@ export const WHATSAPP_QR = "/brand/whatsapp-group-qr.png";
 export const LMS_URL = "https://lms.monk-technologies.com/login";
 
 export const NAV = [
+  { href: "/weekend-ai-bootcamp", label: "Weekend Bootcamp" },
   { href: "/courses", label: "Courses" },
   { href: "/blog", label: "Blog" },
   { href: "/community", label: "Community" },

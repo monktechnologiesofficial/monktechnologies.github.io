@@ -3,22 +3,29 @@ import { Badge } from "@/components/ui/badge";
 import { StructuredData } from "@/components/structured-data";
 import { getAllBlogPosts } from "@/content/blog";
 import type { Metadata } from "next";
+import { OG_IMAGE, getSiteUrl } from "@/lib/seo";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
+const siteUrl = getSiteUrl();
+const blogDescription =
+  "Articles on AI training, MLOps, generative AI, and machine learning from Monk Technologies, a live weekend AI bootcamp.";
 
 export const metadata: Metadata = {
   title: "AI Training Blog",
-  description:
-    "Articles on AI training, MLOps, generative AI, and machine learning. Insights, tutorials, and news from Monk Technologies online AI institute.",
+  description: blogDescription,
   alternates: {
     canonical: `${siteUrl}/blog`
   },
   openGraph: {
     title: "AI Training Blog — Monk Technologies",
-    description:
-      "Articles on AI training, MLOps, generative AI, and machine learning. Insights, tutorials, and news from Monk Technologies online AI institute.",
-    url: `${siteUrl}/blog`
+    description: blogDescription,
+    url: `${siteUrl}/blog`,
+    images: [OG_IMAGE]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Training Blog — Monk Technologies",
+    description: blogDescription,
+    images: [OG_IMAGE.url]
   }
 };
 

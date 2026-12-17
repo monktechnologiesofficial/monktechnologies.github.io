@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CommunityPhoto } from "@/components/community-photo";
@@ -11,9 +12,9 @@ export function Hero() {
       <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
         <div className="space-y-7">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge>Community-first</Badge>
-            <Badge>MLOps + GenAI</Badge>
-            <Badge>Job-focused</Badge>
+            <Badge>Live online</Badge>
+            <Badge>Sat–Sun · 7:00–9:00 AM EST</Badge>
+            <Badge>US & Canada</Badge>
           </div>
 
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-electric">
@@ -21,8 +22,8 @@ export function Hero() {
           </p>
 
           <h1 className="text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
-            Lead the AI revolution
-            <span className="text-electric">—not just join it.</span>
+            Live weekend AI bootcamp online
+            <span className="text-electric"> for the US and Canada</span>
           </h1>
 
           <p className="max-w-xl text-balance text-base font-medium text-foreground sm:text-lg">
@@ -36,13 +37,12 @@ export function Hero() {
           </div>
 
           <div className="flex flex-wrap gap-3">
-            <Button asChild size="lg" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-              {homeCopy.ctas.community}
+            <Button asChild size="lg" variant="blue" href="/weekend-ai-bootcamp">
+              Weekend AI Bootcamp
             </Button>
             <Button
               asChild
               size="lg"
-              variant="blue"
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
@@ -50,9 +50,18 @@ export function Hero() {
               {homeCopy.ctas.seat}
             </Button>
             <Button asChild size="lg" variant="secondary" href="/community">
-              {homeCopy.ctas.startFree}
+              {homeCopy.ctas.community}
             </Button>
           </div>
+          <p className="text-sm text-mutedForeground">
+            <Link
+              href="/weekend-ai-bootcamp"
+              className="font-semibold text-foreground underline decoration-electric/50 underline-offset-4 hover:text-electric"
+            >
+              See the live weekend AI bootcamp for working professionals
+            </Link>
+            <span> — tracks, time zones, and what you build.</span>
+          </p>
         </div>
 
         <figure className="space-y-3">

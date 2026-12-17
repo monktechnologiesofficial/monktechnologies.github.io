@@ -8,9 +8,14 @@ import { getCourseSlugs, getCourseSourceBySlug } from "@/content/courses";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import type { Metadata } from "next";
+import {
+  OG_IMAGE_PATH,
+  coursePageCopy,
+  getSiteUrl,
+  logoUrl
+} from "@/lib/seo";
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://monk-technologies.com";
+const siteUrl = getSiteUrl();
 
 export async function generateStaticParams() {
   const slugs = await getCourseSlugs();
@@ -30,22 +35,37 @@ export async function generateMetadata({
     return {};
   }
 
-  const title = meta.title;
-  const description = meta.highlights?.length
-    ? `${meta.title}: ${meta.highlights.slice(0, 3).join(", ")}. ${meta.duration ? `Duration: ${meta.duration}.` : ""} Online AI training course at Monk Technologies.`
-    : `Learn ${meta.title} with online hands-on training at Monk Technologies AI institute.`;
+  const seo = coursePageCopy(slug, meta);
+  const pageUrl = `${siteUrl}/courses/${slug}`;
+  const socialTitle = seo.absolute
+    ? seo.title
+    : `${seo.title} — Monk Technologies`;
 
   return {
-    title,
-    description,
+    title: seo.absolute ? { absolute: seo.title } : seo.title,
+    description: seo.description,
     alternates: {
-      canonical: `${siteUrl}/courses/${slug}`
+      canonical: pageUrl
     },
     openGraph: {
-      title: `${title} — Monk Technologies`,
-      description,
-      url: `${siteUrl}/courses/${slug}`,
-      type: "website"
+      title: socialTitle,
+      description: seo.description,
+      url: pageUrl,
+      type: "website",
+      images: [
+        {
+          url: OG_IMAGE_PATH,
+          width: 1200,
+          height: 630,
+          alt: socialTitle
+        }
+      ]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: socialTitle,
+      description: seo.description,
+      images: [OG_IMAGE_PATH]
     }
   };
 }
@@ -73,22 +93,56 @@ export default async function CourseDetailPage({
     }
   });
 
+  const seo = coursePageCopy(slug, meta);
+  const pageUrl = `${siteUrl}/courses/${slug}`;
   const courseData = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: meta.title,
-    description: meta.highlights?.join(", ") || meta.title,
+    name: seo.title,
+    description: seo.description,
+    url: pageUrl,
+    image: `${siteUrl}${OG_IMAGE_PATH}`,
     provider: {
       "@type": "EducationalOrganization",
       name: "Monk Technologies",
-      url: siteUrl
+      url: siteUrl,
+      logo: logoUrl()
     },
     educationalLevel: meta.level || "All levels",
     inLanguage: "en",
     isAccessibleForFree: false,
     coursePrerequisites: meta.level?.includes("Beginner")
       ? "No prior experience required"
-      : "Basic understanding of programming recommended"
+      : "Basic understanding of programming recommended",
+    hasCourseInstance: {
+      "@type": "CourseInstance",
+      courseMode: "online",
+      eventAttendanceMode: "https://schema.org/OnlineEventAttendanceMode",
+      location: {
+        "@type": "VirtualLocation",
+        url: pageUrl
+      },
+      ...(seo.weekend
+        ? {
+            courseSchedule: {
+              "@type": "Schedule",
+              repeatFrequency: "P1W",
+              byDay: [
+                "https://schema.org/Saturday",
+                "https://schema.org/Sunday"
+              ],
+              startTime: "07:00",
+              endTime: "09:00",
+              scheduleTimezone: "America/New_York"
+            },
+            description:
+              "Live online weekend cohort, Saturday and Sunday, 7:00–9:00 AM Eastern. Contact us for upcoming dates."
+          }
+        : {
+            description:
+              "Online course. Contact us for the schedule and upcoming dates."
+          })
+    }
   };
 
   const breadcrumbData = {
@@ -135,11 +189,24 @@ export default async function CourseDetailPage({
         </div>
 
         <h1 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-          {meta.title}
+          {seo.title}
         </h1>
         {meta.duration ? (
           <p className="max-w-2xl text-balance text-mutedForeground">
             Duration: {meta.duration}
+          </p>
+        ) : null}
+        {slug === "ai-agent-engineering" || slug === "mlops-genai" ? (
+          <p className="max-w-2xl text-sm leading-relaxed text-mutedForeground">
+            This track runs inside the{" "}
+            <Link
+              href="/weekend-ai-bootcamp"
+              className="font-semibold text-foreground underline decoration-electric/50 underline-offset-4 hover:text-electric"
+            >
+              weekend AI bootcamp online for working professionals
+            </Link>
+            . Live Saturday and Sunday sessions for the US and Canada. Contact
+            for pricing.
           </p>
         ) : null}
 
