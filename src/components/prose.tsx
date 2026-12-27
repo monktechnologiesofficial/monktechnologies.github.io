@@ -16,6 +16,7 @@ export function Prose({
         "prose-li:text-foreground",
         "prose-ul:text-foreground",
         "prose-ol:text-foreground",
+        "[&_li]:marker:text-foreground",
         "prose-strong:text-foreground prose-strong:font-semibold",
         "prose-em:text-foreground",
         "prose-a:text-[hsl(var(--blue))] prose-a:font-medium prose-a:underline prose-a:decoration-[hsl(var(--blue))] prose-a:underline-offset-2 hover:prose-a:text-[hsl(216_100%_36%)]",
