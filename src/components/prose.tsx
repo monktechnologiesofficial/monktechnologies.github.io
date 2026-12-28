@@ -19,7 +19,7 @@ export function Prose({
         "[&_li]:marker:text-foreground",
         "prose-strong:text-foreground prose-strong:font-semibold",
         "prose-em:text-foreground",
-        "prose-a:text-[hsl(var(--blue))] prose-a:font-medium prose-a:underline prose-a:decoration-[hsl(var(--blue))] prose-a:underline-offset-2 hover:prose-a:text-[hsl(216_100%_36%)]",
+        "prose-a:text-[hsl(216_100%_36%)] prose-a:font-medium prose-a:underline prose-a:decoration-[hsl(216_100%_36%)] prose-a:underline-offset-2 hover:prose-a:text-[hsl(216_100%_28%)]",
         "prose-hr:border-border",
         "prose-code:text-foreground prose-code:bg-muted/50 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:font-medium prose-code:before:content-[''] prose-code:after:content-['']",
         "prose-pre:border prose-pre:border-border prose-pre:bg-background/40 prose-pre:text-foreground",

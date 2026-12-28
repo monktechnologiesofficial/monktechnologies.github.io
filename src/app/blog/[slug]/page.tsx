@@ -254,7 +254,7 @@ export default async function BlogPostPage({
           <h2 className="font-semibold">Explore Our Courses</h2>
           <p className="mt-2 text-sm text-mutedForeground">
             Interested in learning more? Check out our hands-on{" "}
-            <Link href="/courses" className="font-semibold text-electric">
+            <Link href="/courses" className="font-semibold text-foreground underline underline-offset-2">
               AI training courses
             </Link>
             , including MLOps, GenAI, and AI Agent Engineering.
